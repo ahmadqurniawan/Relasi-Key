@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simulasi Basis Data</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Input Jurusan (Primary Key)</h2>
+    <input type="text" id="idJurusan" placeholder="ID Jurusan">
+    <input type="text" id="namaJurusan" placeholder="Nama Jurusan">
+    <button onclick="tambahJurusan()">Tambah Jurusan</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Jurusan (PK)</th>
+                <th>Nama Jurusan</th>
+            </tr>
+        </thead>
+        <tbody id="tabelJurusan"></tbody>
+    </table>
+
+    <hr>
+
+    <h2>Input Mahasiswa (Relasi ke Jurusan)</h2>
+    <input type="text" id="idMahasiswa" placeholder="ID Mahasiswa">
+    <input type="text" id="namaMahasiswa" placeholder="Nama Mahasiswa">
+    <input type="text" id="relasiJurusan" placeholder="ID Jurusan (FK)">
+    <button onclick="tambahMahasiswa()">Tambah Mahasiswa</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Mahasiswa (PK)</th>
+                <th>Nama</th>
+                <th>ID Jurusan (FK)</th>
+            </tr>
+        </thead>
+        <tbody id="tabelMahasiswa"></tbody>
+    </table>
+
+    <script>
+        let jurusan = [];
+        let mahasiswa = [];
+
+        // Tambah Jurusan (Primary Key)
+        function tambahJurusan() {
+            let id = document.getElementById("idJurusan").value;
+            let nama = document.getElementById("namaJurusan").value;
+
+            // Validasi Primary Key (tidak boleh duplikat)
+            if (jurusan.find(j => j.id === id)) {
+                alert("ID Jurusan sudah ada!");
+                return;
+            }
+
+            jurusan.push({ id, nama });
+            tampilJurusan();
+        }
+
+        // Tampilkan Jurusan
+        function tampilJurusan() {
+            let tabel = document.getElementById("tabelJurusan");
+            tabel.innerHTML = "";
+
+            jurusan.forEach(j => {
+                tabel.innerHTML += `
+           <tr>
+               <td>${j.id}</td>
+               <td>${j.nama}</td>
+           </tr>
+       `;
+            });
+        }
+
+        // Tambah Mahasiswa (Foreign Key)
+        function tambahMahasiswa() {
+            let id = document.getElementById("idMahasiswa").value;
+            let nama = document.getElementById("namaMahasiswa").value;
+            let idJurusan = document.getElementById("relasiJurusan").value;
+
+            // Validasi FK (harus ada di tabel jurusan)
+            if (!jurusan.find(j => j.id === idJurusan)) {
+                alert("ID Jurusan tidak ditemukan!");
+                return;
+            }
+
+            mahasiswa.push({ id, nama, idJurusan });
+            tampilMahasiswa();
+        }
+
+        // Tampilkan Mahasiswa
+        function tampilMahasiswa() {
+            let tabel = document.getElementById("tabelMahasiswa");
+            tabel.innerHTML = "";
+
+            mahasiswa.forEach(m => {
+                tabel.innerHTML += `
+           <tr>
+               <td>${m.id}</td>
+               <td>${m.nama}</td>
+               <td>${m.idJurusan}</td>
+           </tr>
+       `;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
